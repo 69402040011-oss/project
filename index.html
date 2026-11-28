@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="อยากกินอะไร สั่งได้เลย อร่อย อิ่มคุ้ม ราคาเป็นกันเอง">
+  <title>ร้านอาหารตามสั่งเจ๊แตน</title>
+  <style>
+    /* ทำให้ลิงก์และเมนูใหญ่พอให้นิ้วกดบนมือถือได้สะดวก (CSS รายละเอียดเรียนสัปดาห์ที่ 4) */
+    nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+    a { display: inline-block; padding: .75rem 1rem; }
+  </style>
+</head>
+<body>
+  <!-- ส่วนหัวของเว็บ: โลโก้และเมนูหลัก -->
+  <header>
+    <h1>ร้านอาหารตามสั่งเจ๊แตน</h1>
+    <nav aria-label="เมนูหลัก">
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="#products">เมนู</a></li>
+        <li><a href="order.html">สั่งอาหาร</a></li>
+        <li><a href="#contact">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- เนื้อหาหลักของหน้า มีได้เพียง 1 main ต่อหน้า -->
+  <main>
+    <section aria-labelledby="hero-title">
+      <h2 id="hero-title">ท้องร้องเมื่อไหร่ ให้เราดูแล</h2>
+      <p>อยากกินอะไร สั่งได้เลย อร่อย อิ่มคุ้ม ราคาเป็นกันเอง</p>
+      <a href="#products">ดูเมนูอาหาร</a>
+    </section>
+
+    <section id="products" aria-labelledby="products-title">
+      <h2 id="products-title">เมนูแนะนำ</h2>
+
+      <!-- article = เนื้อหาที่สมบูรณ์ในตัวเอง นำไปแสดงที่อื่นได้ เหมาะกับการ์ดสินค้า -->
+      <article>
+        <img src="images/p1-400.jpg" alt="ผัดกะเพรา" width="400" height="300">
+        <h3>ผัดกะเพรา</h3>
+        <p>หอมกะเพรา รสจัดจ้าน ทำสดใหม่ทุกจาน</p>
+        <p><data value="40">ธรรมดา 40 บาท</data></p>
+        <p><data value="50">พิเศษ 50 บาท</data></p>
+        <p><a href="order.html?product=1">สั่งผัดกะเพรา</a></p>
+      </article>
+
+      <article>
+        <img src="images/p2-400.jpg" alt="ผัดพริกแกง" width="400" height="300">
+        <h3>ผัดพริกแกง</h3>
+        <p>พริกแกงเข้มข้น หอมเครื่องแกง ผัดกับถั่วฝักยาวกรอบๆ</p>
+        <p><data value="45">ธรรมดา 45 บาท</data></p>
+        <p><data value="55">พิเศษ 55 บาท</data></p>
+        <p><a href="order.html?product=2">สั่งผัดพริกแกง</a></p>
+      </article>
+
+      <article>
+        <img src="images/p3-400.jpg" alt="ข้าวผัด" width="400" height="300">
+        <h3>ข้าวผัด</h3>
+        <p>ข้าวผัดร้อนๆ หอมกระทะ เม็ดข้าวร่วนสวย</p>
+        <p><data value="40">ธรรมดา 40 บาท</data></p>
+        <p><data value="50">พิเศษ 50 บาท</data></p>
+        <p><a href="order.html?product=3">สั่งข้าวผัด</a></p>
+      </article>
+    </section>
+
+    <aside aria-labelledby="hours-title">
+      <h2 id="hours-title">เวลาเปิด-ปิดร้าน</h2>
+      <p><strong>07:00-20:00</strong></p>
+    </aside>
+  </main>
+
+  <!-- ส่วนท้าย: ข้อมูลติดต่อ -->
+  <footer id="contact">
+    <address>
+      ร้านอาหารตามสั่งเจ๊แตน อ.เมืองกาญจนบุรี จ.กาญจนบุรี<br>
+      โทร <a href="tel:0983252705">098-325-2705</a><br>
+      <a href="https://maps.app.goo.gl/bhqyfCW7WRPF5YU49">ดูแผนที่ร้าน</a>
+    </address>
+    <p><small>&copy; 2569 ร้านอาหารตามสั่งเจ๊แตน</small></p>
+  </footer>
+</body>
+</html>

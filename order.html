@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สั่งอาหาร | ร้านอาหารตามสั่งเจ๊แตน</title>
+  <style>
+    /* CSS เล็กน้อยเพื่อให้ทดลองบนมือถือได้สะดวก (รายละเอียด CSS เรียนสัปดาห์ที่ 4) */
+    body { font-family: system-ui, Tahoma, sans-serif; margin: 0; padding: 1rem; line-height: 1.5; }
+    header a { display: inline-block; padding: .75rem 1rem; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input, select, textarea, button { font-size: 1rem; width: 100%; box-sizing: border-box; padding: .6rem; margin-top: .25rem; }
+    button { margin-top: 1.5rem; min-height: 48px; background: #0f766e; color: #fff; border: 0; border-radius: 8px; }
+    fieldset { margin-top: 1rem; border-radius: 8px; }
+    fieldset label { display: flex; gap: .75rem; align-items: center; font-weight: 400; margin-top: 0; padding: .5rem 0; min-height: 44px; }
+    fieldset input { width: 1.25rem; height: 1.25rem; margin: 0; padding: 0; }
+    dialog { border: 0; border-radius: 12px; padding: 1rem; width: min(90vw, 420px); }
+    dialog::backdrop { background: rgba(0, 0, 0, .5); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>สั่งอาหาร</h1>
+    <p><a href="index.html">กลับหน้าแรก</a></p>
+  </header>
+
+  <main>
+    <form action="#" method="post">
+      <!-- label for ต้องตรงกับ id ของ input: กดที่ข้อความแล้วเคอร์เซอร์จะไปที่ช่องกรอก -->
+      <label for="fullname">ชื่อ-นามสกุล</label>
+      <input id="fullname" name="fullname" type="text" autocomplete="name" required>
+
+      <!-- type="tel" มือถือจะแสดงแป้นตัวเลขโทรศัพท์ -->
+      <label for="phone">เบอร์โทรศัพท์</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" pattern="0[0-9]{8,9}"
+             placeholder="0812345678" required>
+
+      <!-- type="email" มือถือจะแสดงแป้นที่มีปุ่ม @ และ .com -->
+      <label for="email">อีเมล (ไม่บังคับ)</label>
+      <input id="email" name="email" type="email" autocomplete="email">
+
+      <label for="product">เพิ่มเมนูอาหาร</label>
+      <select id="product" name="product" autocomplete="off" required>
+        <option value="">-- เลือกเมนู --</option>
+        <option value="1">ผัดกะเพรา</option>
+        <option value="2">ผัดพริกแกง</option>
+        <option value="3">ข้าวผัด</option>
+      </select>
+
+      <!-- ปุ่มเปิดป๊อปอัพ และข้อความสรุปรายละเอียดที่เลือก -->
+      <button type="button" id="open-detail">เพิ่มรายละเอียด</button>
+      <p id="detail-summary" aria-live="polite">ยังไม่ได้เลือกรายละเอียด</p>
+
+      <!-- dialog = ป๊อปอัพของ HTML5 อยู่ในฟอร์ม ค่าที่ติ๊กจึงถูกส่งไปพร้อมฟอร์ม -->
+      <dialog id="detail-dialog" aria-labelledby="detail-title">
+        <h2 id="detail-title">เพิ่มรายละเอียด</h2>
+        <p>เลือกได้หลายข้อ</p>
+
+        <fieldset>
+          <legend>ขนาด</legend>
+          <label><input type="checkbox" name="detail" value="ธรรมดา"> ธรรมดา</label>
+          <label><input type="checkbox" name="detail" value="พิเศษ"> พิเศษ</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>ไข่</legend>
+          <label><input type="checkbox" name="detail" value="ไข่ดาว"> ไข่ดาว</label>
+          <label><input type="checkbox" name="detail" value="ไข่ต้ม"> ไข่ต้ม</label>
+          <label><input type="checkbox" name="detail" value="ไข่เจียว"> ไข่เจียว</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>ความเผ็ด</legend>
+          <label><input type="checkbox" name="detail" value="ไม่เผ็ด"> ไม่เผ็ด</label>
+          <label><input type="checkbox" name="detail" value="เผ็ดน้อย"> เผ็ดน้อย</label>
+          <label><input type="checkbox" name="detail" value="เผ็ดมาก"> เผ็ดมาก</label>
+        </fieldset>
+
+        <button type="button" id="close-detail">ตกลง</button>
+      </dialog>
+
+      <!-- type="number" + inputmode="numeric" แสดงแป้นตัวเลข และกำหนดค่าต่ำสุด/สูงสุดได้ -->
+      <label for="qty">จำนวน</label>
+      <input id="qty" name="qty" type="number" inputmode="numeric" min="1" max="20" value="1" autocomplete="off" required>
+
+      <!-- type="date" มือถือจะแสดงปฏิทินให้เลือกวัน -->
+      <label for="delivery-date">วันที่ต้องการรับอาหาร</label>
+      <input id="delivery-date" name="delivery_date" type="date" autocomplete="off">
+
+      <fieldset>
+        <legend>วิธีรับอาหาร</legend>
+        <label><input type="radio" name="shipping" value="post" checked> จัดส่งถึงที่</label>
+        <label><input type="radio" name="shipping" value="pickup"> รับเองที่ร้าน</label>
+      </fieldset>
+
+      <label for="address">ที่อยู่จัดส่ง</label>
+      <textarea id="address" name="address" rows="3" autocomplete="street-address"></textarea>
+
+      <button type="submit">ยืนยันคำสั่งซื้อ</button>
+    </form>
+  </main>
+
+  <script>
+    // อ่านค่า product จากที่อยู่หน้าเว็บ แล้วเลือกเมนูในช่อง select ให้เอง
+    const product = new URLSearchParams(location.search).get("product");
+    if (product) {
+      document.getElementById("product").value = product;
+    }
+
+    // ป๊อปอัพเพิ่มรายละเอียด
+    const dialog = document.getElementById("detail-dialog");
+
+    document.getElementById("open-detail").addEventListener("click", () => {
+      dialog.showModal();
+    });
+
+    document.getElementById("close-detail").addEventListener("click", () => {
+      dialog.close();
+    });
+
+    // อัปเดตข้อความสรุปทุกครั้งที่ป๊อปอัพปิด (ทั้งกด "ตกลง" และกด Esc)
+    dialog.addEventListener("close", () => {
+      const picked = [...dialog.querySelectorAll("input:checked")].map(i => i.value);
+      document.getElementById("detail-summary").textContent =
+        picked.length ? "รายละเอียด: " + picked.join(", ") : "ยังไม่ได้เลือกรายละเอียด";
+    });
+  </script>
+</body>
+</html>
