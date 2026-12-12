@@ -5,27 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="สั่งอาหารตามสั่งร้านเจ๊แตน เลือกเมนูและรายละเอียดอาหาร พร้อมระบุข้อมูลการรับอาหาร">
   <title>สั่งอาหาร | ร้านอาหารตามสั่งเจ๊แตน</title>
-  <style>
-    /* CSS เล็กน้อยเพื่อให้ทดลองบนมือถือได้สะดวก (รายละเอียด CSS เรียนสัปดาห์ที่ 4) */
-    body { font-family: system-ui, Tahoma, sans-serif; margin: 0; padding: 1rem; line-height: 1.5; }
-    header a { display: inline-block; padding: .75rem 1rem; }
-    label { display: block; margin-top: 1rem; font-weight: 600; }
-    input, select, textarea, button { font-size: 1rem; width: 100%; box-sizing: border-box; padding: .6rem; margin-top: .25rem; }
-    button { margin-top: 1.5rem; min-height: 48px; background: #0f766e; color: #fff; border: 0; border-radius: 8px; }
-    fieldset { margin-top: 1rem; border-radius: 8px; }
-    fieldset label { display: flex; gap: .75rem; align-items: center; font-weight: 400; margin-top: 0; padding: .5rem 0; min-height: 44px; }
-    fieldset input { width: 1.25rem; height: 1.25rem; margin: 0; padding: 0; }
-    dialog { border: 0; border-radius: 12px; padding: 1rem; width: min(90vw, 420px); }
-    dialog::backdrop { background: rgba(0, 0, 0, .5); }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header>
+  <header class="container">
     <h1>สั่งอาหาร</h1>
     <p><a href="index.html">กลับหน้าแรก</a></p>
   </header>
 
-  <main>
+  <main class="container">
     <form action="#" method="post">
       <!-- label for ต้องตรงกับ id ของ input: กดที่ข้อความแล้วเคอร์เซอร์จะไปที่ช่องกรอก -->
       <label for="fullname">ชื่อ-นามสกุล</label>
@@ -46,6 +34,7 @@
         <option value="1">ผัดกะเพรา</option>
         <option value="2">ผัดพริกแกง</option>
         <option value="3">ข้าวผัด</option>
+        <option value="4">ข้าวไข่เจียว</option>
       </select>
 
       <!-- ปุ่มเปิดป๊อปอัพ และข้อความสรุปรายละเอียดที่เลือก -->

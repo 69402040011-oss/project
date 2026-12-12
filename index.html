@@ -5,15 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="อยากกินอะไร สั่งได้เลย อร่อย อิ่มคุ้ม ราคาเป็นกันเอง">
   <title>ร้านอาหารตามสั่งเจ๊แตน</title>
-  <style>
-    /* ทำให้ลิงก์และเมนูใหญ่พอให้นิ้วกดบนมือถือได้สะดวก (CSS รายละเอียดเรียนสัปดาห์ที่ 4) */
-    nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-    a { display: inline-block; padding: .75rem 1rem; }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <!-- ส่วนหัวของเว็บ: โลโก้และเมนูหลัก -->
-  <header>
+  <header class="container">
     <h1>ร้านอาหารตามสั่งเจ๊แตน</h1>
     <nav aria-label="เมนูหลัก">
       <ul>
@@ -26,11 +22,14 @@
   </header>
 
   <!-- เนื้อหาหลักของหน้า มีได้เพียง 1 main ต่อหน้า -->
-  <main>
-    <section aria-labelledby="hero-title">
-      <h2 id="hero-title">ท้องร้องเมื่อไหร่ ให้เราดูแล</h2>
-      <p>อยากกินอะไร สั่งได้เลย อร่อย อิ่มคุ้ม ราคาเป็นกันเอง</p>
-      <a href="#products">ดูเมนูอาหาร</a>
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+  <div>
+    <h2 id="hero-title">ท้องร้องเมื่อไหร่ ให้เราดูแล</h2>
+    <p>อยากกินอะไร สั่งได้เลย อร่อย อิ่มคุ้ม ราคาเป็นกันเอง</p>
+    <a href="#products">ดูเมนูอาหาร</a>
+     </div>
+     <img src="images/hero-800.jpg" alt="อาหารตามสั่งร้านเจ๊แตน" width="800" height="600">
     </section>
 
     <section id="products" aria-labelledby="products-title">
@@ -56,12 +55,21 @@
       </article>
 
       <article>
-        <img src="images/p3-400.jpg" alt="ข้าวผัด" width="400" height="300">
+        <img src="images/khao-pad-400.jpg" alt="ข้าวผัด" width="400" height="300">
         <h3>ข้าวผัด</h3>
         <p>ข้าวผัดร้อนๆ หอมกระทะ เม็ดข้าวร่วนสวย</p>
         <p><data value="40">ธรรมดา 40 บาท</data></p>
         <p><data value="50">พิเศษ 50 บาท</data></p>
         <p><a href="order.html?product=3">สั่งข้าวผัด</a></p>
+      </article>
+      
+      <article>
+        <img src="images/Khao-khai-jeaw-400.jpg" alt="ข้าวไข่เจียว" width="400" height="300">
+        <h3>ข้าวไข่เจียว</h3>
+        <p>ไข่เจียวฟูกรอบ ราดบนข้าวร้อนๆ</p>
+        <p><data value="35">ธรรมดา 35 บาท</data></p>
+        <p><data value="45">พิเศษ 45 บาท</data></p>
+        <p><a href="order.html?product=4">สั่งข้าวไข่เจียว</a></p>
       </article>
     </section>
 
@@ -72,7 +80,7 @@
   </main>
 
   <!-- ส่วนท้าย: ข้อมูลติดต่อ -->
-  <footer id="contact">
+  <footer id="contact" class="container">
     <address>
       ร้านอาหารตามสั่งเจ๊แตน อ.เมืองกาญจนบุรี จ.กาญจนบุรี<br>
       โทร <a href="tel:0983252705">098-325-2705</a><br>
